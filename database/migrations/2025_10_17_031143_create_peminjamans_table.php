@@ -11,8 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('karyawans', function (Blueprint $table) {
+        Schema::create('peminjamans', function (Blueprint $table) {
             $table->id();
+            $table->string('no_dokumen')->unique();
+            $table->foreignId('karyawan_id')->constrained('karyawans')->onDelete('cascade');
+            $table->date('tanggal');
+            $table->string('hal'); // Peminjaman, Pengembalian, atau Hibah
             $table->timestamps();
         });
     }
@@ -22,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('karyawans');
+        Schema::dropIfExists('peminjamans');
     }
 };

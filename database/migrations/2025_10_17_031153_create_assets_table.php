@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('assets', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('peminjaman_id')->constrained('peminjamans')->onDelete('cascade');
+            $table->string('nama_alat');
+            $table->integer('jumlah');
+            $table->text('berita_acara');
+            $table->string('keterangan');
             $table->timestamps();
         });
     }
